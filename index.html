@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#24120e">
+  <meta name="description" content="An interactive sensory court examining how photographic framing shapes expectations of hearing, touch, smell and taste.">
+  <title>The Sensory Court — A Trial of What Photographs Promise</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="court.js" defer></script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <div class="ambient-grain" aria-hidden="true"></div>
+  <header class="masthead">
+    <button class="brand" type="button" id="homeBtn" aria-label="Return to judge's chambers">
+      <span class="brand-mark">⚖</span>
+      <span class="brand-text"><b>THE SENSORY COURT</b><small>OFFICE OF SENSORY CLAIMS</small></span>
+    </button>
+    <div class="masthead-actions">
+      <span class="fiction-pill">HEARING · TOUCH · SMELL · TASTE</span>
+      <button type="button" class="top-action" id="recordBtn">▤ <span>COURT RECORD</span> <span id="recordCount" class="count">0</span></button>
+      <button type="button" class="top-action" id="resetBtn" title="Erase this browser's saved court progress">↺ <span>RESET</span></button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section id="view" class="app-view" aria-live="off"></section>
+  </main>
+
+  <aside id="clerk" class="clerk" aria-label="Court clerk">
+    <button id="clerkToggle" class="clerk-avatar clerk-character" type="button" aria-label="Consult the court clerk" aria-expanded="false"><span class="small-person"><span class="small-person-head"><i></i></span><span class="small-person-body"></span></span><span class="clerk-status" aria-hidden="true"></span><span class="clerk-avatar-label">CLERK</span></button>
+    <div id="clerkBubble" class="clerk-bubble" role="status" aria-live="polite" hidden>
+      <div class="clerk-bubble-eyebrow">THE COURT CLERK</div>
+      <p id="clerkMessage">The court record is ready, Your Honour.</p>
+      <button type="button" id="clerkBubbleClose" aria-label="Dismiss clerk message">×</button>
+    </div>
+  </aside>
+
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="record-drawer" id="recordDrawer" aria-label="Complete court record" aria-hidden="true">
+    <div class="drawer-head"><div><span class="eyebrow">OFFICIAL RECORD</span><h2>Clerk's Transcript</h2></div><button class="icon-btn" id="drawerClose" aria-label="Close transcript">×</button></div>
+    <p class="drawer-intro">Statements, evidence, judicial questions and rulings are logged in the order you encounter them. Allegations are recorded as allegations, not established facts.</p>
+    <div class="drawer-log" id="drawerLog"></div>
+    <div class="drawer-foot"><span class="record-inline-note">Recorded locally in this browser. No documents are printed or uploaded.</span></div>
+  </aside>
+
+  <div id="clerkInterruption" class="interruption-overlay" role="dialog" aria-modal="true" aria-label="Clerk's intervention" hidden>
+    <div class="interruption-desk">
+      <div class="interruption-character"><span class="small-person"><span class="small-person-head"><i></i></span><span class="small-person-body"></span></span></div>
+      <div class="interruption-dialogue"><span class="eyebrow dark">THE COURT CLERK · JUDICIAL INTERRUPTION</span><h2 id="interruptTitle">A question for the bench</h2><p id="interruptText"></p><button id="interruptClose" type="button" class="btn btn-dark">CONTINUE REVIEW →</button></div>
+    </div>
+  </div>
+  <dialog id="confirmDialog" class="confirm-dialog">
+    <h2>Clear court records?</h2>
+    <p>This removes saved progress, notes and rulings from this browser. The sample case materials will remain available.</p>
+    <div class="dialog-actions"><button id="cancelReset" class="btn btn-outline" type="button">CANCEL</button><button id="confirmReset" class="btn btn-danger" type="button">CLEAR RECORDS</button></div>
+  </dialog>
+</body>
+</html>
